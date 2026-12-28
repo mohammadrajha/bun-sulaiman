@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بن سليمان | قهوة وإسبريسو وباودر للمقاهي والمحلات</title>
+<meta name="description" content="بن سليمان: إسبريسو، قهوة تركية، وباودر سحلب وهوت شوكليت وشاي كرك. اختاروا الأصناف والكميات وجهّزوا طلبكم.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_JO">
+<meta property="og:title" content="بن سليمان">
+<meta property="og:description" content="من قلب المحصول… إلى فنجانك.">
+<meta property="og:image" content="https://mohammadrajha.github.io/bun-sulaiman/img/share.jpg">
+<meta name="theme-color" content="#F7E8D6">
+<link rel="icon" href="img/favicon.png">
+<link rel="preload" as="image" href="img/sunrise.webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#products">انتقلوا للمنتجات</a>
+
+<header class="bar">
+  <a class="brand" href="#top"><img src="img/logo-small.webp" width="48" height="48" alt=""><span>بن سليمان</span></a>
+  <nav aria-label="أقسام الموقع">
+    <a href="#products">المنتجات</a>
+    <a href="#supply" class="wide">للمقاهي والمحلات</a>
+    <a href="#contact">تواصل</a>
+  </nav>
+  <button type="button" id="sound" aria-pressed="false" aria-label="صوت الموقع"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 9.5v5h3.6L12 18.6V5.4L7.6 9.5z" fill="currentColor"/><path class="on" d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="off" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg></button>
+  <a class="tolist" href="#order">قائمتي <b id="count">0</b></a>
+</header>
+
+<main id="top">
+
+<section class="journey" id="journey" aria-label="رحلة حبّة القهوة">
+  <div class="stage">
+    <div class="panel">
+      <img class="first" src="img/sunrise.webp" alt="" width="941" height="1672">
+      <canvas id="film" aria-hidden="true"></canvas>
+      <svg id="crease" aria-hidden="true"><path/></svg>
+      <div class="scrim"></div>
+    </div>
+
+    <div class="words hero" id="w0">
+      <h1><span>من قلب المحصول…</span> <span>إلى فنجانك.</span></h1>
+      <p>إسبريسو، قهوة تركية، وباودر سحلب وهوت شوكليت وشاي كرك.</p>
+      <a class="btn" href="#products">جهّزوا طلبكم</a>
+    </div>
+
+    <div class="steps">
+      <div class="words step" id="w1">
+        <img class="still" loading="lazy" src="img/cherry.webp" width="941" height="1672" alt="إيد بتقطف حبّة كرز قهوة حمرا عن الغصن">
+        <h2>البداية حبّة كرز</h2>
+        <p>القهوة أصلها ثمرة حمرا على شجرة، بتنقطف لما تستوي.</p>
+      </div>
+      <div class="words step" id="w2">
+        <img class="still" loading="lazy" src="img/green.webp" width="941" height="1672" alt="حبّات بن خضرا قبل التحميص">
+        <h2>وجوّاتها بذرة خضرا</h2>
+        <p class="only-still">أربيكا من البرازيل وكولمبيا وإثيوبيا، وروبوستا من الهند.</p>
+        <p class="only-live">حمّصوها بإيدكم: اضغطوا عليها وخلّيكم ضاغطين.</p>
+        <button type="button" class="only-live" id="roast"><i></i><span>اضغطوا وحمّصوا</span></button>
+      </div>
+      <div class="words step" id="w3">
+        <img class="still" loading="lazy" src="img/roasted.webp" width="941" height="1672" alt="حبّات بن محمّصة بلون بنّي غامق">
+        <h2>النار بتطلّع ريحتها</h2>
+        <p>مع التحميص بيغمق لونها، وبتصير القهوة اللي بنعرفها.</p>
+      </div>
+      <div class="words step" id="w4">
+        <img class="still" loading="lazy" src="img/espresso.webp" width="941" height="1672" alt="إسبريسو بينزل من الماكينة على الفنجان">
+        <h2><span>بن سليمان،</span> <span>حكاية تُروى بمذاق.</span></h2>
+        <p>وهون بتوصل الحبّة لفنجانك.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="products" id="products">
+  <div class="gallery" id="gallery" role="group" aria-label="معرض المنتجات">
+    <div class="room" id="room">
+      <canvas id="set" aria-hidden="true"></canvas>
+      <canvas id="beans" aria-hidden="true"></canvas>
+      <div class="card" id="card">
+        <div class="tabs" id="tabs" role="group" aria-label="الأصناف"></div>
+        <div class="kinds" id="c-kinds" role="group" aria-label="النوع"></div>
+        <h3 id="c-name" aria-live="polite"></h3>
+        <p id="c-text"></p>
+        <p id="c-mix"></p>
+        <div class="buy">
+          <b id="c-price"></b>
+          <div class="qty"><button type="button" id="c-minus">−</button><output id="c-qty">0</output><button type="button" id="c-plus">+</button></div>
+        </div>
+        <a href="#list">شوفوا كل الأصناف وقائمتكم</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap" id="list">
+    <h2>شو بدكم نجهّزلكم؟</h2>
+    <p class="lead">حدّدوا الكمية من كل صنف، والمجموع بينحسب لحاله.</p>
+    <noscript><p class="notice">لتجهيز القائمة لازم يكون JavaScript شغّال بالمتصفح.</p></noscript>
+    <div class="shop">
+      <div class="shelf">
+        <h3 class="group">القهوة</h3>
+        <ul class="grid" id="g-coffee"></ul>
+        <p class="origin">الأربيكا خلطة من البرازيل وكولمبيا وإثيوبيا، والروبوستا من الهند.</p>
+        <h3 class="group">الباودر</h3>
+        <ul class="grid" id="g-powder"></ul>
+      </div>
+
+      <form class="order" id="order" tabindex="-1" novalidate aria-labelledby="order-title">
+        <h3 id="order-title">قائمتكم</h3>
+        <p class="empty" id="empty">لسا فاضية. زيدوا كمية أي صنف وبيظهر هون.</p>
+        <ul class="lines" id="lines"></ul>
+        <p class="total" id="total" hidden><span>المجموع</span> <b id="sum"></b></p>
+        <p id="open-price"></p>
+        <p class="fine">التوصيل بنتّفق عليه قبل ما نثبّت الطلب.</p>
+
+        <div class="field">
+          <label for="f-name">الاسم</label>
+          <input id="f-name" name="name" autocomplete="name" maxlength="60" aria-describedby="e-name">
+          <p class="err" id="e-name"></p>
+        </div>
+        <div class="field">
+          <label for="f-biz">اسم المقهى أو المحل</label>
+          <input id="f-biz" name="organization" autocomplete="organization" maxlength="80" aria-describedby="e-biz">
+          <p class="err" id="e-biz"></p>
+        </div>
+        <div class="field">
+          <label for="f-note">ملاحظات <small>(إذا في)</small></label>
+          <textarea id="f-note" name="note" rows="2" maxlength="400"></textarea>
+        </div>
+
+        <p class="err" id="e-list"></p>
+        <p class="notice" id="no-number" hidden>رقم واتساب لسا ما انضاف للموقع. انسخوا الطلب واحتفظوا فيه، وأول ما ينضاف الرقم بتبعتوه من هون مباشرة.</p>
+        <div class="actions">
+          <button class="btn" id="send" type="submit">انسخوا الطلب</button>
+          <button class="btn quiet" id="copy" type="button" hidden>انسخوا الطلب</button>
+        </div>
+        <p class="status" id="status" role="status"></p>
+        <div id="preview" hidden>
+          <label for="msg">نص الطلب</label>
+          <textarea id="msg" readonly rows="9"></textarea>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="supply" id="supply">
+  <div class="wrap">
+    <div class="ask">
+      <h2>كم كيلو بيكفّي محلّكم؟</h2>
+      <p class="lead">قولولنا كم كوب بتبيعوا، وإحنا بنحسبها.</p>
+      <div class="field"><label for="k-what">الصنف</label><select id="k-what"></select></div>
+      <div class="field"><label for="k-cups">كم كوب باليوم؟ <output id="k-out" for="k-cups"></output></label><input type="range" id="k-cups" min="5" max="300" step="5" value="60"></div>
+      <div class="pair">
+        <div class="field"><label for="k-days">أيام الشغل بالشهر</label><input id="k-days" inputmode="numeric" maxlength="2" value="26" autocomplete="off"></div>
+        <div class="field"><label for="k-dose">غرام للكوب</label><input id="k-dose" inputmode="numeric" maxlength="2" value="18" autocomplete="off" aria-describedby="k-tip"></div>
+      </div>
+      <p class="tip" id="k-tip"></p>
+    </div>
+    <div class="answer">
+      <p class="kilos" aria-live="polite"><b id="k-kg"></b> <span id="k-unit"></span></p>
+      <p id="k-money"></p>
+      <div class="pile" id="k-pile" aria-hidden="true"></div>
+      <p id="k-more"></p>
+      <p class="tip" id="k-exact"></p>
+      <button type="button" class="btn" id="k-add"></button>
+      <p class="status" id="k-done" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<section class="glass" id="glass" aria-label="فنجان ورا زجاج عليه بخار">
+  <img src="img/glass.webp" loading="lazy" width="1080" height="1920" alt="فنجان إسبريسو طازة تحت الماكينة">
+  <canvas id="pane" aria-hidden="true"></canvas>
+  <p id="glass-hint">امسحوا البخار بإصبعكم</p>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <img src="img/logo.webp" loading="lazy" width="480" height="480" alt="شعار بن سليمان، Bun Sulaiman Coffee">
+    <div>
+      <h2>احكوا معنا</h2>
+      <p class="lead" id="contact-lead">سؤال عن صنف أو كمية؟ إحنا حاضرين.</p>
+      <dl id="contact-list"></dl>
+      <p id="contact-soon"></p>
+      <a class="btn light" href="#order">روحوا على قائمتكم</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>بن سليمان <span lang="en" dir="ltr">Bun Sulaiman Coffee</span></p>
+    <details id="draft" hidden>
+      <summary>هاي مسودة أولى للموقع. شو لسا ناقصنا؟</summary>
+      <ul id="missing"></ul>
+    </details>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="order.js"></script>
+<script src="sound.js"></script>
+<script src="film.js"></script>
+<script src="rooms.js"></script>
+<script src="calc.js"></script>
+<script src="glass.js"></script>
+</body>
+</html>
