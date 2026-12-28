@@ -11,7 +11,7 @@
     { tab: "كرك", ids: ["karak"], at: 0, col: [204, 152, 88], ink: 0 },
     { tab: "شوكليت", title: "باودر هوت شوكليت", ids: ["chocolate", "chocolate-dark"], labels: ["عادي", "دارك"], at: 0, col: [98, 52, 34], ink: 1 }
   ].filter(function (r) { r.ids = r.ids.filter(function (i) { return P[i]; }); return r.ids.length; });
-  var NR = ROOMS.length, LAYER = {}, gl, U = {}, W, H, ready = false, seen = false, raf = 0, cur = 0, room = -1, clock = 0, time = 0, scale = 1, slow = .016, low = 0, eased = 0, rest = 0, skip = 0, fell = 0;
+  var NR = ROOMS.length, LAYER = {}, gl, U = {}, W, H, ready = false, seen = false, raf = 0, cur = 0, room = -1, clock = 0, time = 0, scale = 1, slow = .016, low = 0, eased = 0, rest = 0, skip = 0, fell = 0, sharp = false;
   var lens = {}, light = [.5, .62], aim = [.5, .62], drop = ROOMS.map(function () { return 0; }), swap = null, jolt = 0, beans = [], sheet, dark;
   function lin(p, a, b) { return Math.min(1, Math.max(0, (p - a) / (b - a))); }
   function ramp(p, a, b) { p = lin(p, a, b); return p * p * (3 - 2 * p); }
@@ -44,22 +44,32 @@
   " }"+
   " c=mix(c,fg,ba);vec2 v=gl_FragCoord.xy/R-.5;c*=1.-.42*dot(v,v)*1.5;c=c/(1.+max(c-.72,0.)*.55);c=pow(max(c,0.),vec3(1./2.2));c+=(h1(gl_FragCoord.xy+fract(T)*61.)-.5)*.014;o=vec4(c,1.);}";
 
-  function image(src) { return new Promise(function (ok, no) { var m = new Image(); m.onload = function () { ok(m); }; m.onerror = no; m.src = src; }); }
-  function build(imgs) {
-    function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+  // everything heavy is spread over many frames, so the page keeps scrolling while the rooms get ready
+  function breath() { return new Promise(function (ok) { requestAnimationFrame(function () { setTimeout(ok, 0); }); setTimeout(ok, 120); }); }
+  function image(src) {
+    if (!window.createImageBitmap || !window.fetch) return plain(src);
+    return fetch(src).then(function (r) { return r.blob(); }).then(function (b) { return createImageBitmap(b, { premultiplyAlpha: "none", colorSpaceConversion: "none" }); }).catch(function () { return plain(src); });
+  }
+  function plain(src) { return new Promise(function (ok, no) { var m = new Image(); m.onload = function () { ok(m); }; m.onerror = no; m.src = src; }); }
+  async function build(imgs) {
+    function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
     var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, "#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0,1);}")); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
-    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr));
+    var par = gl.getExtension("KHR_parallel_shader_compile"); for (var w8 = 0; par && w8 < 200 && !gl.getProgramParameter(pr, par.COMPLETION_STATUS_KHR); w8++) await new Promise(function (ok) { setTimeout(ok, 30); });
+    await breath();
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr) || "shader");
     gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     var a = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
     "R sh L f hz eye cam sp T ww wy pal ink lay dy row bag nrm wrd nz".split(" ").forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
     var ids = Object.keys(LAYER);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D_ARRAY, gl.createTexture()); gl.texStorage3D(gl.TEXTURE_2D_ARRAY, 11, gl.RGBA8, 720, 1024, ids.length);
-    ids.forEach(function (id) { gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, LAYER[id], 720, 1024, 1, gl.RGBA, gl.UNSIGNED_BYTE, imgs[id]); });
-    gl.generateMipmap(gl.TEXTURE_2D_ARRAY); gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-    [["nrm", imgs.normal], ["wrd", imgs.words]].forEach(function (t, i) {
+    for (var n = 0; n < ids.length; n++) { await breath(); gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, LAYER[ids[n]], 720, 1024, 1, gl.RGBA, gl.UNSIGNED_BYTE, imgs[ids[n]]); }
+    await breath(); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    var two = [["nrm", imgs.normal], ["wrd", imgs.words]];
+    for (var i = 0; i < 2; i++) { var t = two[i]; await breath();
       gl.activeTexture(gl.TEXTURE1 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, t[1]); gl.generateMipmap(gl.TEXTURE_2D);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(function (w) { gl.texParameteri(gl.TEXTURE_2D, w, gl.CLAMP_TO_EDGE); }); gl.uniform1i(U[t[0]], 1 + i);
-    });
+    }
+    await breath();
     var nz = new Uint8Array(128 * 128).map(function () { return Math.random() * 256; });
     gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, 128, 128, 0, gl.RED, gl.UNSIGNED_BYTE, nz);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.uniform1i(U.nz, 3); gl.uniform1i(U.bag, 0);
@@ -69,7 +79,7 @@
   }
   function size() {
     W = cv.clientWidth; H = cv.clientHeight; if (!W || !H) return;
-    var d = Math.min(devicePixelRatio || 1, 1.6) * scale; cv.width = Math.round(W * d); cv.height = Math.round(H * d);
+    var d = Math.min(devicePixelRatio || 1, rest > .25 ? 1.6 : 1.25) * scale; cv.width = Math.round(W * d); cv.height = Math.round(H * d);
     d = Math.min(devicePixelRatio || 1, 2); bc.width = Math.round(W * d); bc.height = Math.round(H * d); q.setTransform(d, 0, 0, d, 0, 0);
     var wide = W >= H, as = W / H, card = wide ? 0 : $("card").offsetHeight / H, eye = .75, base = wide ? .13 : card + .065, tall = wide ? Math.min(.60, as * .36) : Math.min(.80 - base, as * .95), F = tall * 3;
     lens = { eye: eye, f: F, hz: base + eye * tall, sx: wide ? as * .15 : 0, sp: Math.max(2.5, (wide ? 1.35 : 1.15) * as / (F / 4)), ww: Math.min(2.05, (wide ? .52 : .88) * as / (F / 4)) };
@@ -126,7 +136,7 @@
 
   function span() { return sec.offsetHeight - $("room").offsetHeight; }
   function go(i) { var y = sec.getBoundingClientRect().top + scrollY + span() * i / Math.max(1, NR - 1) + 1; scrollTo({ top: y, behavior: "smooth" }); }
-  function target() { var u = Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / Math.max(1, span()))) * (NR - 1), b = Math.floor(u); return b + ramp(u - b, .27, .73); }
+  function target() { var u = Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / Math.max(1, span()))) * (NR - 1), b = Math.floor(u); return b + ramp(u - b, .1, .9); }
 
   function frame(t) {
     raf = 0; if (!seen || document.hidden) return;
@@ -134,8 +144,8 @@
     var g = target(), d = g - cur; cur = Math.abs(d) < .0005 ? g : cur + d * (1 - Math.pow(.0009, dt));
     // weak graphics: softer while moving, full sharpness again the moment it rests (and then a calmer frame rate)
     rest = cur === g && !swap && !jolt && (aim[2] || 0) > .35 && time - fell > 1.6 ? rest + dt : 0;
-    if (!rest || !low) { slow = slow * .94 + Math.min(dt, .05) * .06; if (slow > .027 && time > 1.5 && low < 2 && time - eased > 1) { low++; eased = time; slow = .016; } }
-    var sc = rest > .25 ? 1 : [1, .8, .62][low]; if (sc !== scale) { scale = sc; size(); }
+    if (!rest || !low) { slow = slow * .94 + Math.min(dt, .05) * .06; if (slow > .023 && time > .6 && low < 2 && time - eased > .6) { low++; eased = time; slow = .016; } }
+    var sc = rest > .25 ? 1 : [1, .8, .62][low], still = rest > .25; if (sc !== scale || (still !== sharp && devicePixelRatio > 1.25)) { scale = sc; size(); } sharp = still;
     if (low && rest > .3 && (skip = (skip + 1) % 4)) { aim[2] = (aim[2] || 0) + dt; raf = requestAnimationFrame(frame); return; }
     var k = Math.round(cur); if (k !== room) { if (room >= 0) S.play("whoosh", .3); room = k; paint(); S.play("r" + k, .5); if (k === 0 && !beans.length) mixBeans(true); }
     if (swap) { swap.t += dt; var s = swap.t, i = swap.room;
@@ -143,11 +153,14 @@
     jolt = jolt > .01 ? jolt * Math.pow(.0004, dt) : 0;
     aim[2] = (aim[2] || 0) + dt; var idle = Math.max(0, Math.min(1, (aim[2] - 2) / 2));
     for (var n = 0; n < 2; n++) { var to = aim[n] * (1 - idle) + idle * (n ? .62 + .05 * Math.sin(time * .31) : .5 + .16 * Math.sin(time * .37)); light[n] += (to - light[n]) * (1 - Math.pow(.02, dt)); }
+    draw(); drawBeans();
+    raf = requestAnimationFrame(frame);
+  }
+  function draw() {
     lens.cam = -cur * lens.sp + (light[0] - .5) * .10;
     gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(U.R, cv.width, cv.height); gl.uniform2f(U.sh, lens.sx, jolt * .006 * Math.sin(time * 70)); gl.uniform2f(U.L, light[0], light[1]);
     gl.uniform1f(U.f, lens.f); gl.uniform1f(U.hz, lens.hz); gl.uniform1f(U.eye, lens.eye); gl.uniform1f(U.cam, lens.cam); gl.uniform1f(U.sp, lens.sp); gl.uniform1f(U.T, time % 500); gl.uniform1f(U.ww, lens.ww); gl.uniform1f(U.wy, lens.wy);
-    gl.uniform1fv(U.dy, drop); gl.uniform1fv(U.lay, ROOMS.map(function (r) { return r.layer; })); gl.drawArrays(gl.TRIANGLES, 0, 3); drawBeans();
-    raf = requestAnimationFrame(frame);
+    gl.uniform1fv(U.dy, drop); gl.uniform1fv(U.lay, ROOMS.map(function (r) { return r.layer; })); gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   function run() { if (ready && seen && !raf && !document.hidden) { clock = performance.now(); raf = requestAnimationFrame(frame); } }
 
@@ -158,14 +171,18 @@
     document.documentElement.classList.add("rooms");
     var ids = [].concat.apply([], ROOMS.map(function (r) { return r.ids; })); ids.forEach(function (id, i) { LAYER[id] = i; }); ROOMS.forEach(function (r) { r.layer = LAYER[r.ids[0]]; });
     room = 0; paint(); room = -1;
-    var io = new IntersectionObserver(function (e) {
-      if (!e[0].isIntersecting) return; io.disconnect();
+    var begun = false, io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) prepare(); }, { rootMargin: "150% 0px" }); io.observe(sec);
+    // get ready early, while the first picture is still being looked at
+    if (document.readyState === "complete") setTimeout(prepare, 900); else addEventListener("load", function () { setTimeout(prepare, 900); });
+    function prepare() {
+      if (begun) return; begun = true; io.disconnect();
       S.pack().then(function (p) { var need = ids.concat(["normal", "words", "beans"]); return Promise.all(need.map(function (n) { return image(p.img[n]); })).then(function (m) { var o = {}; need.forEach(function (n, i) { o[n] = m[i]; }); return o; }); })
         .then(function (o) {
           sheet = o.beans; dark = document.createElement("canvas"); dark.width = sheet.width; dark.height = sheet.height; var c = dark.getContext("2d"); c.drawImage(sheet, 0, 0); c.globalCompositeOperation = "source-atop"; c.fillStyle = "rgba(16,5,3,.58)"; c.fillRect(0, 0, dark.width, dark.height);
-          build(o); size(); cur = target(); ready = true; cv.classList.add("on"); run();
-        }).catch(fail);
-    }, { rootMargin: "150% 0px" }); io.observe(sec);
+          return build(o);
+        }).then(function () { size(); cur = target(); return breath(); })
+        .then(function () { time = 1; draw(); return breath(); }).then(function () { time = 0; ready = true; cv.classList.add("on"); run(); }).catch(fail);   // one hidden picture first: the graphics card finishes its own preparation here
+    }
     new IntersectionObserver(function (e) { seen = e[0].isIntersecting; run(); }).observe(sec);
     new ResizeObserver(function () { if (ready) size(); }).observe(cv);
     cv.addEventListener("webglcontextlost", function (e) { e.preventDefault(); fail(new Error("context lost")); });

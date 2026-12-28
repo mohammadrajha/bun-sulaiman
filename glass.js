@@ -13,7 +13,8 @@
     var tiny = document.createElement("canvas"); tiny.width = 26; tiny.height = Math.max(8, Math.round(26 * H / W)); var t = tiny.getContext("2d"); t.imageSmoothingQuality = "high"; var mid = document.createElement("canvas"); mid.width = 104; mid.height = tiny.height * 4; var mc = mid.getContext("2d"); mc.imageSmoothingQuality = "high"; mc.drawImage(back, 0, 0, mid.width, mid.height); t.drawImage(mid, 0, 0, tiny.width, tiny.height); mc.drawImage(tiny, 0, 0, mid.width, mid.height);
     veil = layer(); var v = veil.getContext("2d"); v.imageSmoothingQuality = "high"; v.drawImage(mid, 0, 0, veil.width, veil.height);
     var gr = v.createLinearGradient(0, 0, 0, veil.height); gr.addColorStop(0, "rgba(226,205,184,.50)"); gr.addColorStop(1, "rgba(206,176,150,.42)"); v.fillStyle = gr; v.fillRect(0, 0, veil.width, veil.height);
-    var n = Math.round(W * H / 95); for (var i = 0; i < n; i++) { var x = Math.random() * veil.width, y = Math.random() * veil.height, r = (.35 + Math.pow(Math.random(), 7) * 2.6) * d; v.fillStyle = Math.random() < .5 ? "rgba(255,246,235,.17)" : "rgba(60,30,20,.10)"; v.beginPath(); v.arc(x, y, r, 0, 7); v.fill(); }
+    var tile = document.createElement("canvas"), z = tile.width = tile.height = Math.round(300 * d), tc = tile.getContext("2d"); for (var i = 0; i < 950; i++) { var x = Math.random() * z, y = Math.random() * z, r = (.35 + Math.pow(Math.random(), 7) * 2.6) * d; tc.fillStyle = Math.random() < .5 ? "rgba(255,246,235,.17)" : "rgba(60,30,20,.10)"; tc.beginPath(); tc.arc(x, y, r, 0, 7); tc.fill(); }
+    v.fillStyle = v.createPattern(tile, "repeat"); v.fillRect(0, 0, veil.width, veil.height);
     fog = layer(); fog.getContext("2d").drawImage(veil, 0, 0); drops = []; paint();
   }
   function wipe(x0, y0, x1, y1, r) {
@@ -43,7 +44,7 @@
     touched = true; hint.classList.add("gone"); wipe(lx, ly, p[0], p[1], e.pointerType === "mouse" ? 44 : 34); if (e.timeStamp - said > 260) { said = e.timeStamp; S.play("wipe", .3, .9 + Math.random() * .2); } lx = p[0]; ly = p[1];
   });
   cv.addEventListener("pointerleave", function () { lx = null; });
-  new IntersectionObserver(function (e, io) { if (!e[0].isIntersecting) return; io.disconnect(); var m = new Image(); m.onload = function () { img = m; setup(); run(); }; m.src = "img/glass.webp"; }, { rootMargin: "80% 0px" }).observe(sec);
+  new IntersectionObserver(function (e, io) { if (!e[0].isIntersecting) return; io.disconnect(); var m = new Image(); m.onload = function () { (m.decode ? m.decode().catch(function () {}) : Promise.resolve()).then(function () { requestAnimationFrame(function () { img = m; setup(); run(); }); }); }; m.src = "img/glass.webp"; }, { rootMargin: "200% 0px" }).observe(sec);
   new IntersectionObserver(function (e) { seen = e[0].isIntersecting; run(); }, { threshold: .35 }).observe(sec);
   new ResizeObserver(function () { if (img && (cv.clientWidth !== W || cv.clientHeight !== H)) setup(); }).observe(cv); document.addEventListener("visibilitychange", run);
 })();

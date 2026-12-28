@@ -16,6 +16,10 @@
   });
   var W, H, dpr, split, fx, y0, k0, cover, cur = 0, raf = 0, last = 0, heat = 0, holding = false, r = 0, shake = 0, glow = 0, born = 0, open = 0, dirty = true, lists = [];
 
+  // scroll to film: long where the picture moves, short where it only waits
+  var PACE = [[0, 0], [1.3, 72], [2.6, 142], [3.35, 176], [4.3, 226], [4.5, 230], [5.42, 276], [6.5, 326], [7, 340]];
+  function pace(v, from, to) { for (var i = 1; i < PACE.length - 1 && v > PACE[i][from]; i++); var a = PACE[i - 1], b = PACE[i]; return a[to] + (b[to] - a[to]) * (v - a[from]) / (b[from] - a[from]); }
+  S.filmAt = function (p) { return pace(p, 0, 1) / 340; };
   function lin(p, a, b) { return Math.min(1, Math.max(0, (p - a) / (b - a))); }
   function ramp(p, a, b) { p = lin(p, a, b); return p * p * (3 - 2 * p); }
   function mix(a, b, t) { return a + (b - a) * t; }
@@ -23,7 +27,7 @@
   function blend(a, b, t) { return "rgb(" + COL[a].map(function (v, i) { return Math.round(mix(v, COL[b][i], t)); }).join(",") + ")"; }
 
   /* frames: files stay compressed in memory; only the few around the playhead are decoded, off the main thread */
-  var pre, file = {}, bmp = {}, order = [], jobs = 0, want = [], web = /^http/.test(location.protocol) && window.createImageBitmap, KEEP = 12;
+  var pre, file = {}, bmp = {}, order = [], jobs = 0, want = [], web = /^http/.test(location.protocol) && window.createImageBitmap, KEEP = 12;   // small frames are light enough to keep more of them
   function name(s, i) { return "f/" + pre + s + ("00" + (i + 1)).slice(-3) + ".webp"; }
   function load() {
     var queue = [], s = "abcde", busy = 0;
@@ -31,7 +35,7 @@
     for (var i = 0; i < 18; i += 3) add("a", i);
     [8, 4, 2, 1].forEach(function (st) { for (var q = 0; q < s.length; q++) { for (var j = 0; j < N[s[q]]; j += st) add(s[q], j); add(s[q], N[s[q]] - 1); } });
     function next() {
-      while (busy < 6 && queue.length) (function (id) {
+      while (busy < 8 && queue.length) (function (id) {
         var done = function (f) { if (f) file[id] = f; busy--; dirty = true; wake(); next(); }, url = name(id[0], +id.slice(1)); busy++;
         if (web) fetch(url).then(function (r) { if (!r.ok) throw r; return r.blob(); }).then(done, function () { done(); });
         else { var m = new Image(); m.onload = function () { done(m); }; m.onerror = function () { done(); }; m.src = url; }
@@ -45,7 +49,7 @@
     list.forEach(function (id) { var k = order.indexOf(id); if (k >= 0) { order.splice(k, 1); order.push(id); } });
   }
   function pump() {
-    while (jobs < 3 && want.length) (function (id) {
+    while (jobs < 4 && want.length) (function (id) {
       if (bmp[id] || pump[id]) return; pump[id] = true; jobs++;
       var end = function (b) { jobs--; delete pump[id]; if (b) { bmp[id] = b; order.push(id); while (order.length > KEEP) { var o = order.shift(); if (bmp[o].close) bmp[o].close(); delete bmp[o]; } dirty = true; wake(); } pump(); };
       (web ? createImageBitmap(file[id]) : file[id].decode().then(function () { return file[id]; })).then(end, function () { end(); });
@@ -74,7 +78,7 @@
       if (!i) d = "M" + (fx + (z[0] + a[0]) / 2 * s).toFixed(1) + " " + (cy + (z[1] + a[1]) / 2 * s).toFixed(1);
       d += "Q" + (fx + a[0] * s).toFixed(1) + " " + (cy + a[1] * s).toFixed(1) + " " + (fx + (a[0] + b[0]) / 2 * s).toFixed(1) + " " + (cy + (a[1] + b[1]) / 2 * s).toFixed(1);
     }
-    return 'path("' + d + 'Z")';
+    return new Path2D(d + "Z");
   }
   function measure() {
     W = panel.clientWidth; H = panel.clientHeight; split = innerWidth >= innerHeight; dpr = Math.min(devicePixelRatio || 1, 2);
@@ -98,6 +102,8 @@
     var t, s, ok, box; lists = [];
     warm(Math.max(lin(p, 3.35, 4.3), heat));
     cue(last, p, 1.22, "whoosh", .3); cue(last, p, 1.92, "snap", .8); if (p > last) { cue(last, p, 4.5, "shower", .7); cue(last, p, 6.18, "drop", .6); }
+    var zoom = ramp(p, .3, 1.05), cut = zoom < 1;
+    if (cut) { g.clearRect(0, 0, W, H); g.save(); g.clip(outline(Math.max(.001, k0 * open * Math.pow(cover / k0, zoom)), y0)); }   // cut inside the canvas: no page repaint
     if (p < 1.36) {
       t = ramp(p, .3, 1.05);
       box = function (m) {
@@ -109,6 +115,7 @@
       };
       ok = put("a", lin(p, .1, 1.36) * 17, 1, true, box);
     }
+    if (cut) g.restore();
     if (p >= 1.26 && p < 2.6) ok = put("b", lin(p, 1.3, 2.58) * 44, lin(p, 1.26, 1.36), false);
     if (p >= 2.6 && p < 4.62) ok = put("c", r * 35, 1, true);
     if (p >= 4.5 && p < 5.42) ok = put("d", lin(p, 4.5, 5.42) * 29, lin(p, 4.5, 4.62), false);
@@ -117,8 +124,6 @@
       t = g.createRadialGradient(fx, H * .5, 10, fx, H * .5, Math.max(W, H) * .6); t.addColorStop(0, "rgba(255,120,30," + (.34 * glow).toFixed(3) + ")"); t.addColorStop(1, "rgba(255,60,0,0)");
       g.globalCompositeOperation = "lighter"; g.fillStyle = t; g.fillRect(0, 0, W, H); g.globalCompositeOperation = "source-over";
     }
-    t = ramp(p, .3, 1.05); s = k0 * open * Math.pow(cover / k0, t);
-    cv.style.clipPath = t < 1 ? outline(Math.max(.001, s), y0) : "none";
     crease.style.opacity = 1 - ramp(p, .3, .6);
     stage.style.backgroundColor = p < 2 ? blend("cream", "wine", ramp(p, .45, 1)) : p < 2.9 ? blend("wine", "sand", ramp(p, 2.56, 2.64)) :
       p < 5 ? blend("sand", "brown", ramp(r, .12, .7)) : blend("brown", "wine", ramp(p, 5.3, 5.6));
@@ -132,11 +137,11 @@
     decode(lists); return ok;
   }
 
-  function target() { var b = journey.getBoundingClientRect(), room = b.height - stage.clientHeight; return room > 0 ? clamp(-b.top / room, 0, 1) * END : 0; }
+  function target() { var b = journey.getBoundingClientRect(), room = b.height - stage.clientHeight; return room > 0 ? pace(clamp(-b.top / room, 0, 1) * 340, 1, 0) : 0; }
   var clock = 0;
   function tick(now) {
     var dt = Math.min(.05, (now - clock) / 1000 || .016), t = target(), d = t - cur, more;
-    clock = now; last = cur; cur = Math.abs(d) < .002 ? t : cur + d * (1 - Math.pow(.0000028, dt));
+    clock = now; last = cur; cur = Math.abs(d) < .002 ? t : cur + d * (1 - Math.pow(.00005, dt));
     if (open < 1) { born += dt; open = 1 - Math.pow(1 - lin(born, .1, 1.25), 3); crease.style.strokeDasharray = ramp(born, .35, 1.3) + " 2"; }
     if (holding) heat = Math.min(1, Math.max(heat, r) + dt / 3.4);
     if (cur < 2.5) heat = 0;
@@ -158,7 +163,7 @@
   function start() {
     var was = live; live = !calm.matches; root.classList.add("js"); root.classList.toggle("live", live);
     measure();
-    if (live) { if (!was) { pre = W * Math.min(devicePixelRatio || 1, 2) > 800 ? "" : "s"; load(); cur = last = target(); if (cur > .3) { open = 1; crease.style.strokeDasharray = "none"; } } dirty = true; wake(); }
+    if (live) { if (!was) { pre = W * Math.min(devicePixelRatio || 1, 2) > 800 ? "" : "s"; KEEP = pre ? 30 : 14; load(); cur = last = target(); if (cur > .3) { open = 1; crease.style.strokeDasharray = "none"; } } dirty = true; wake(); }
     else { if (raf) cancelAnimationFrame(raf); raf = 0; [stage, scrim, cta].concat(words).forEach(function (n) { n.removeAttribute("style"); }); }
   }
   addEventListener("scroll", wake, { passive: true });
