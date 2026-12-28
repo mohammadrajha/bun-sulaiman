@@ -7,7 +7,7 @@ window.BIN_SULAIMAN = {
 
   // رقم واتساب بالصيغة الدولية، أرقام فقط، بدون + وبدون أصفار بالأول.
   // طول ما هو فاضي، الموقع بيعرض زر «انسخوا الطلب» بدل واتساب.
-  whatsapp: "",
+  whatsapp: "962796222633",
 
   // معلومات التواصل. الفاضي ما بيظهر، وبينذكر إنه رح ينضاف.
   phone: "",       // رقم الاتصال
@@ -28,9 +28,11 @@ window.BIN_SULAIMAN = {
     { id: "espresso-70",  group: "coffee", name: "إسبريسو 70/30",       text: "70% أربيكا و30% روبوستا",   arabica: 70,  unit: "كيلو", price: 12 },
     { id: "espresso-80",  group: "coffee", name: "إسبريسو 80/20",       text: "80% أربيكا و20% روبوستا",   arabica: 80,  unit: "كيلو", price: 14 },
     { id: "espresso-100", group: "coffee", name: "إسبريسو أربيكا",      text: "100% أربيكا",               arabica: 100, unit: "كيلو", price: 16 },
-    { id: "turkish",      group: "coffee", name: "قهوة تركية",          text: "للغلّاية والفنجان الصغير.", unit: "", price: null },
-    { id: "sahlab",       group: "powder", name: "باودر سحلب",          text: "مشروب الشتا، سخن وكريمي.",  unit: "كيلو", price: 7,  unitGrams: 1000, grams: 25, milk: 180 },
+    { id: "turkish",      group: "coffee", name: "قهوة تركية",          text: "للغلّاية والفنجان الصغير.", unit: "كيس", price: 12 },
+    { id: "american",     group: "coffee", name: "قهوة أميركية",        text: "للفلتر والكوب الكبير.",     unit: "كيس", price: 12 },
+    { id: "sahlab",       group: "powder", name: "سحلب جمبو",           text: "بالمستكة والفانيلا.",  unit: "كيلو", price: 7,  unitGrams: 1000, grams: 25, milk: 180 },
     { id: "karak",        group: "powder", name: "باودر شاي كرك",       text: "شاي بالحليب والبهارات.",    unit: "كيلو", price: 7,  unitGrams: 1000, grams: 25, milk: 180 },
+    { id: "karak-hail",   group: "powder", name: "شاي كرك بالهيل",      text: "شاي كرك بنكهة الهيل.",      unit: "كيلو", price: 7 },
     { id: "chocolate",    group: "powder", name: "باودر هوت شوكليت",    text: "شوكولاتة سخنة للكبار والصغار.", unit: "كيلو", price: 11, unitGrams: 1000, grams: 35, milk: 200 },
     { id: "chocolate-dark", group: "powder", name: "باودر هوت شوكليت دارك", text: "للي بيحبّوا الشوكولاتة الغامقة.", unit: "كيلو", price: 12, unitGrams: 1000, grams: 35, milk: 200 }
   ],
@@ -40,9 +42,9 @@ window.BIN_SULAIMAN = {
 
   // كل إشي ناقص من العميل، بمكان واحد.
   missing: [
-    "رقم واتساب اللي بتوصل عليه الطلبات",
-    "رقم الهاتف والعنوان وساعات الدوام وحسابات التواصل",
-    "القهوة التركية: موجودة عندكم؟ وشو حجمها وسعرها؟",
+    "العنوان وساعات الدوام وحسابات التواصل",
+    "وزن كيس القهوة التركية وكيس الأميركية",
+    "مقدار الكوب من شاي الكرك بالهيل",
     "الأسعار تظهر للكل بالموقع، ولا بس عند الطلب؟ وهل هي شاملة الضريبة؟",
     "مناطق التوصيل وشروطه، وإذا في حد أدنى للطلب",
     "هل البيع للمقاهي والمحلات فقط أو للبيوت كمان",

@@ -52,7 +52,7 @@
   /* products */
   var rows = {};
   C.products.forEach(function (p) {
-    var img = el("img", { src: "img/bag-" + p.id + ".webp", alt: "كيس " + p.name + " من بن سليمان", width: 675, height: 900, loading: "lazy", decoding: "async" });
+    var img = el("img", { src: "img/bag-" + p.id + ".webp?v=4", alt: "كيس " + p.name + " من بن سليمان", width: 675, height: 900, loading: "lazy", decoding: "async" });
     var minus = el("button", { type: "button", "aria-label": "نقّصوا " + p.name, text: "−" });
     var plus = el("button", { type: "button", "aria-label": "زيدوا " + p.name, text: "+" });
     var input = el("input", { inputmode: "numeric", autocomplete: "off", maxlength: "6", id: "q-" + p.id,
@@ -204,7 +204,7 @@
     if (href) v.setAttribute("href", href);
     dl.appendChild(el("div", {}, [el("dt", { text: label }), el("dd", {}, [v])]));
   }
-  row("واتساب", wa && "+" + wa, "https://wa.me/" + wa);
+  row("واتساب", wa && (/^962/.test(wa) ? wa.replace(/^962/, "0") : "+" + wa), "https://wa.me/" + wa);
   row("الهاتف", C.phone, "tel:" + digits(C.phone || "").replace(/[^\d+]/g, ""));
   row("العنوان", C.address, /^https:\/\//.test(C.mapUrl || "") ? C.mapUrl : "");
   row("ساعات الدوام", C.hours);

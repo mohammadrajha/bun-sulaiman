@@ -21,7 +21,7 @@
     var n = Math.min(need, 40), key = p.id + n; if (key !== shown) {
       var had = pile.dataset.id === p.id ? pile.children.length : 0; pile.dataset.id = p.id; if (!had) pile.textContent = "";
       while (pile.children.length > n) pile.lastChild.remove();
-      while (pile.children.length < n) { var m = document.createElement("img"); m.src = "img/mini-" + p.id + ".webp"; m.alt = ""; m.width = 120; m.height = 171; m.style.animationDelay = Math.min(pile.children.length - had, 14) * 28 + "ms"; pile.appendChild(m); }
+      while (pile.children.length < n) { var m = document.createElement("img"); m.src = "img/mini-" + p.id + ".webp?v=4"; m.alt = ""; m.width = 120; m.height = 219; m.style.animationDelay = Math.min(pile.children.length - had, 14) * 28 + "ms"; pile.appendChild(m); }
       pile.style.setProperty("--n", n); shown = key;
     }
     $("k-more").textContent = need > 40 ? "و" + (need - 40) + " كيس كمان" : ""; $("k-done").textContent = "";

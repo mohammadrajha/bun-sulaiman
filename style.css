@@ -161,7 +161,7 @@ textarea{resize:vertical;line-height:1.6}
 
 /* showroom */
 .gallery{display:none}
-.rooms .gallery{display:block;height:300vh}
+.rooms .gallery{display:block;height:340vh}
 .rooms .products{padding-block-start:0}
 .rooms #list{padding-block-start:clamp(64px,9vw,120px)}
 .room{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--wine);color:var(--cream);--focus:var(--cream);touch-action:pan-y}
