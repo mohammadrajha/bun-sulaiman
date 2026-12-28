@@ -30,7 +30,7 @@ window.BIN_SULAIMAN = {
     { id: "espresso-100", group: "coffee", name: "إسبريسو أربيكا",      text: "100% أربيكا",               arabica: 100, unit: "كيلو", price: 16 },
     { id: "turkish",      group: "coffee", name: "قهوة تركية",          text: "للغلّاية والفنجان الصغير.", unit: "كيس", price: 12 },
     { id: "american",     group: "coffee", name: "قهوة أميركية",        text: "للفلتر والكوب الكبير.",     unit: "كيس", price: 12 },
-    { id: "sahlab",       group: "powder", name: "سحلب جمبو",           text: "بالمستكة والفانيلا.",  unit: "كيلو", price: 7,  unitGrams: 1000, grams: 25, milk: 180 },
+    { id: "sahlab",       group: "powder", name: "سحلب",           text: "بالمستكة والفانيلا.",  unit: "كيلو", price: 7,  unitGrams: 1000, grams: 25, milk: 180 },
     { id: "karak",        group: "powder", name: "باودر شاي كرك",       text: "شاي بالحليب والبهارات.",    unit: "كيلو", price: 7,  unitGrams: 1000, grams: 25, milk: 180 },
     { id: "karak-hail",   group: "powder", name: "شاي كرك بالهيل",      text: "شاي كرك بنكهة الهيل.",      unit: "كيلو", price: 7 },
     { id: "chocolate",    group: "powder", name: "باودر هوت شوكليت",    text: "شوكولاتة سخنة للكبار والصغار.", unit: "كيلو", price: 11, unitGrams: 1000, grams: 35, milk: 200 },

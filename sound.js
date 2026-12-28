@@ -4,7 +4,7 @@
   var S = window.BS = window.BS || {}, btn = document.getElementById("sound"), ctx, out, buf = {}, wait;
   S.pack = function () {
     return wait || (wait = new Promise(function (ok, no) {
-      var s = document.createElement("script"); s.src = "pack.js?v=4"; s.async = true;
+      var s = document.createElement("script"); s.src = "pack.js?v=5"; s.async = true;
       s.onload = function () { ok(window.BS_PACK); }; s.onerror = function () { wait = null; no(new Error("pack.js")); };
       document.head.appendChild(s);
     }));
