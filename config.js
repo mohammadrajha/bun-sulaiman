@@ -28,8 +28,8 @@ window.BIN_SULAIMAN = {
     { id: "espresso-70",  group: "coffee", name: "إسبريسو 70/30",       text: "70% أربيكا و30% روبوستا",   arabica: 70,  unit: "كيلو", price: 12 },
     { id: "espresso-80",  group: "coffee", name: "إسبريسو 80/20",       text: "80% أربيكا و20% روبوستا",   arabica: 80,  unit: "كيلو", price: 14 },
     { id: "espresso-100", group: "coffee", name: "إسبريسو أربيكا",      text: "100% أربيكا",               arabica: 100, unit: "كيلو", price: 16 },
-    { id: "turkish",      group: "coffee", name: "قهوة تركية",          text: "للغلّاية والفنجان الصغير.", unit: "كيس", price: 12 },
-    { id: "american",     group: "coffee", name: "قهوة أميركية",        text: "للفلتر والكوب الكبير.",     unit: "كيس", price: 12 },
+    { id: "turkish",      group: "coffee", name: "قهوة تركية",          text: "للغلّاية والفنجان الصغير.", unit: "كيلو", price: 12 },
+    { id: "american",     group: "coffee", name: "قهوة أميركية",        text: "للفلتر والكوب الكبير.",     unit: "كيلو", price: 12 },
     { id: "sahlab",       group: "powder", name: "سحلب",           text: "بالمستكة والفانيلا.",  unit: "كيلو", price: 7,  unitGrams: 1000, grams: 25, milk: 180 },
     { id: "karak",        group: "powder", name: "باودر شاي كرك",       text: "شاي بالحليب والبهارات.",    unit: "كيلو", price: 7,  unitGrams: 1000, grams: 25, milk: 180 },
     { id: "karak-hail",   group: "powder", name: "شاي كرك بالهيل",      text: "شاي كرك بنكهة الهيل.",      unit: "كيلو", price: 7 },
@@ -43,7 +43,6 @@ window.BIN_SULAIMAN = {
   // كل إشي ناقص من العميل، بمكان واحد.
   missing: [
     "العنوان وساعات الدوام وحسابات التواصل",
-    "وزن كيس القهوة التركية وكيس الأميركية",
     "مقدار الكوب من شاي الكرك بالهيل",
     "الأسعار تظهر للكل بالموقع، ولا بس عند الطلب؟ وهل هي شاملة الضريبة؟",
     "مناطق التوصيل وشروطه، وإذا في حد أدنى للطلب",
