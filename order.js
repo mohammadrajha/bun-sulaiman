@@ -52,7 +52,7 @@
   /* products */
   var rows = {};
   C.products.forEach(function (p) {
-    var img = el("img", { src: "img/bag-" + p.id + ".webp?v=6", alt: "كيس " + p.name + " من بن سليمان", width: 675, height: 900, loading: "lazy", decoding: "async" });
+    var img = el("img", { src: "img/bag-" + p.id + ".webp?v=7", alt: "كيس " + p.name + " من بن سليمان", width: 675, height: 900, loading: "lazy", decoding: "async" });
     var minus = el("button", { type: "button", "aria-label": "نقّصوا " + p.name, text: "−" });
     var plus = el("button", { type: "button", "aria-label": "زيدوا " + p.name, text: "+" });
     var input = el("input", { inputmode: "numeric", autocomplete: "off", maxlength: "6", id: "q-" + p.id,

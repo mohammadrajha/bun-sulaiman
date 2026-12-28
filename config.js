@@ -32,7 +32,7 @@ window.BIN_SULAIMAN = {
     { id: "american",     group: "coffee", name: "قهوة أميركية",        text: "للفلتر والكوب الكبير.",     unit: "كيلو", price: 12 },
     { id: "sahlab",       group: "powder", name: "سحلب",           text: "بالمستكة والفانيلا.",  unit: "كيلو", price: 7,  unitGrams: 1000, grams: 25, milk: 180 },
     { id: "karak",        group: "powder", name: "باودر شاي كرك",       text: "شاي بالحليب والبهارات.",    unit: "كيلو", price: 7,  unitGrams: 1000, grams: 25, milk: 180 },
-    { id: "karak-hail",   group: "powder", name: "شاي كرك بالهيل",      text: "شاي كرك بنكهة الهيل.",      unit: "كيلو", price: 7 },
+    { id: "karak-hail",   group: "powder", name: "شاي كرك بالهيل",      text: "شاي كرك بنكهة الهيل.",      unit: "كيلو", price: 7,  unitGrams: 1000, grams: 25, milk: 180 },
     { id: "chocolate",    group: "powder", name: "باودر هوت شوكليت",    text: "شوكولاتة سخنة للكبار والصغار.", unit: "كيلو", price: 11, unitGrams: 1000, grams: 35, milk: 200 },
     { id: "chocolate-dark", group: "powder", name: "باودر هوت شوكليت دارك", text: "للي بيحبّوا الشوكولاتة الغامقة.", unit: "كيلو", price: 12, unitGrams: 1000, grams: 35, milk: 200 }
   ],
@@ -43,9 +43,8 @@ window.BIN_SULAIMAN = {
   // كل إشي ناقص من العميل، بمكان واحد.
   missing: [
     "العنوان وساعات الدوام وحسابات التواصل",
-    "مقدار الكوب من شاي الكرك بالهيل",
-    "الأسعار تظهر للكل بالموقع، ولا بس عند الطلب؟ وهل هي شاملة الضريبة؟",
-    "مناطق التوصيل وشروطه، وإذا في حد أدنى للطلب",
+    "الأسعار تظهر للكل بالموقع، ولا بس عند الطلب؟",
+    "مناطق التوصيل",
     "هل البيع للمقاهي والمحلات فقط أو للبيوت كمان",
     "مين بيحمّص البن، ووين",
     "مكوّنات الباودر ومسببات الحساسية",
