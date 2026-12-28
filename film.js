@@ -62,7 +62,7 @@
   }
   function put(s, f, alpha, smooth, box) {
     if (alpha <= 0) return true;
-    var i = clamp(f, 0, N[s] - 1), a = Math.floor(i), w = smooth ? ramp(i - a, .15, .85) : 0, c = smooth ? a : Math.round(i), dir = cur >= last ? 1 : -1, list = [], k;
+    var i = clamp(f, 0, N[s] - 1), a = Math.floor(i), w = smooth ? i - a : 0, c = smooth ? a : Math.round(i), dir = cur >= last ? 1 : -1, list = [], k;
     [0, 1, 2, 3, 4, -1].forEach(function (o) { k = near(file, s, clamp(c + o * dir, 0, N[s] - 1)); if (k >= 0 && list.indexOf(s + k) < 0) list.push(s + k); });
     lists = lists.concat(list);
     var n = near(bmp, s, c); if (n < 0) return false;
@@ -116,8 +116,8 @@
       ok = put("a", lin(p, .1, 1.36) * 17, 1, true, box);
     }
     if (cut) g.restore();
-    if (p >= 1.26 && p < 2.6) ok = put("b", lin(p, 1.3, 2.58) * 44, lin(p, 1.26, 1.36), false);
-    if (p >= 2.6 && p < 4.62) ok = put("c", r * 35, 1, true);
+    if (p >= 1.26 && p < 2.64) ok = put("b", lin(p, 1.3, 2.62) * 44, lin(p, 1.26, 1.36), false);
+    if (p >= 2.5 && p < 4.62) ok = put("c", r * 35, lin(p, 2.5, 2.62), true);
     if (p >= 4.5 && p < 5.42) ok = put("d", lin(p, 4.5, 5.42) * 29, lin(p, 4.5, 4.62), false);
     if (p >= 5.32) ok = put("e", lin(p, 5.32, 6.5) * 39, lin(p, 5.32, 5.42), false);
     if (glow > .01 && p > 2.55 && p < 4.7) {   // heat under the finger
