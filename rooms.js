@@ -5,12 +5,12 @@
   var $ = function (id) { return document.getElementById(id); }, calm = matchMedia("(prefers-reduced-motion: reduce)");
   var P = {}; C.products.forEach(function (p) { P[p.id] = p; });
   var ROOMS = [
-    { tab: "إسبريسو", title: "إسبريسو", ids: ["espresso-70", "espresso-80", "espresso-100"], labels: ["70/30", "80/20", "100%"], at: 0, col: [96, 25, 39], ink: 1 },
-    { tab: "تركية", ids: ["turkish"], at: 0, col: [150, 90, 54], ink: 1 },
-    { tab: "أميركية", ids: ["american"], at: 0, col: [166, 106, 66], ink: 1 },
-    { tab: "سحلب", ids: ["sahlab"], at: 0, col: [238, 226, 204], ink: 0 },
-    { tab: "كرك", title: "باودر شاي كرك", ids: ["karak", "karak-hail"], labels: ["عادي", "بالهيل"], at: 0, col: [204, 152, 88], ink: 0 },
-    { tab: "شوكليت", title: "باودر هوت شوكليت", ids: ["chocolate", "chocolate-dark"], labels: ["عادي", "دارك"], at: 0, col: [98, 52, 34], ink: 1 }
+    { tab: "إسبريسو", title: "إسبريسو", ids: ["espresso-70", "espresso-80", "espresso-100"], labels: ["70/30", "80/20", "100%"], at: 0, col: [242, 180, 103], ink: 0 },
+    { tab: "تركية", ids: ["turkish"], at: 0, col: [122, 28, 44], ink: 1 },
+    { tab: "أميركية", ids: ["american"], at: 0, col: [181, 104, 58], ink: 1 },
+    { tab: "سحلب", ids: ["sahlab"], at: 0, col: [233, 207, 192], ink: 0 },
+    { tab: "كرك", title: "باودر شاي كرك", ids: ["karak", "karak-hail"], labels: ["عادي", "بالهيل"], at: 0, col: [217, 131, 36], ink: 0 },
+    { tab: "شوكليت", title: "باودر هوت شوكليت", ids: ["chocolate", "chocolate-dark"], labels: ["عادي", "دارك"], at: 0, col: [122, 74, 50], ink: 1 }
   ].filter(function (r) { r.ids = r.ids.filter(function (i) { return P[i]; }); return r.ids.length; });
   var NR = ROOMS.length, LAYER = {}, gl, U = {}, W, H, ready = false, seen = false, raf = 0, cur = 0, room = -1, clock = 0, time = 0, scale = 1, slow = .016, low = 0, eased = 0, rest = 0, skip = 0, fell = 0, sharp = false;
   var lens = {}, light = [.5, .62], aim = [.5, .62], drop = ROOMS.map(function () { return 0; }), swap = null, jolt = 0, beans = [], sheet, dark;
@@ -36,7 +36,7 @@
   " if(ba<.995){vec3 p=vec3(cam,eye,0.)+d*Zw;bool fl=p.y<0.;if(fl)p=vec3(cam,eye,0.)+d*(-eye/d.y);" +
   " float x=-p.x/sp;float kf=clamp(floor(x+.5),0.,float(NR-1));int k=int(kf);c=pal[k];float e=fract(x+.5),w=fwidth(x)*1.2;if(k>0)c=mix(mix(pal[k-1],c,.5),c,smoothstep(0.,w,e));if(k<NR-1)c=mix(c,mix(c,pal[k+1],.5),smoothstep(1.-w,1.,e));" +
   " float tex=ns(p.xy*34.+p.z*21.)*.5+ns(p.xy*9.+p.z*5.)*.5;c*=.965+.07*tex;" +
-  " vec2 wv=vec2((p.x+kf*sp)/ww+.5,(p.y-wy)/(ww/3.2)+.5);if(!fl&&wv.x>0.&&wv.x<1.&&wv.y>.02&&wv.y<.98){float a=texture(wrd,vec2(wv.x,(row[k]+1.-wv.y)/6.)).r;a=smoothstep(.3,.7,a);c=mix(c,(ink[k]>.5?vec3(.90,.79,.65):vec3(.115,.0095,.02))*(.94+.1*tex),a);}" +
+  " vec2 wv=vec2((p.x+kf*sp)/ww+.5,(p.y-wy)/(ww/3.2)+.5);if(!fl&&wv.x>0.&&wv.x<1.&&wv.y>.02&&wv.y<.98){float a=texture(wrd,vec2(wv.x,(row[k]+1.-wv.y)/6.)).r;a=smoothstep(.3,.7,a);c=mix(c,(ink[k]>.5?vec3(.90,.79,.65):vec3(.0044,.0044,.0052))*(.94+.1*tex),a);}" +
   " float lt=gobo(p),amb=.50;float cor=fl?Zw-p.z:p.y;amb*=.70+.30*smoothstep(0.,.55,cor);if(fl)amb*=1.08;" +
   " float bs=0.;if(p.z>Zb+.001&&abs(p.x+kf*sp-L.x*(p.z-Zb))<.62&&p.y<Hs+.5){float z=p.z-Zb;bs=shade(k,p.xy-vec2(L.x,-L.y)*z,2.4+z*1.5,.012+.045*z);}" +
   " float bx=p.x+kf*sp,up=clamp(1.-dy[k]*1.6,0.,1.);float ct=fl?exp(-pow(abs(bx)/.30,6.)-pow((p.z-Zb-.02)/.055,2.))*.85*up+exp(-pow(abs(bx)/.36,4.)-pow((p.z-Zb-.05)/.26,2.))*.42*up:0.;" +
